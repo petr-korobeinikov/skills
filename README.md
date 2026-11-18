@@ -54,7 +54,7 @@ which clutters `git status`.
 | [`npx-skills`](skills/npx-skills/SKILL.md)                 | Documents `npx skills add` for install/update; on start, restores skills listed in `skills-lock.json`.             |
 | [`sembr`](skills/sembr/SKILL.md)                           | Reformats prose using [Semantic Line Breaks](https://sembr.org/); auto-applies to `.md` / `.rst` edits.            |
 | [`mise`](skills/mise/SKILL.md)                             | Configures [mise](https://mise.jdx.dev/) as sole tool manager; full pins; `pypi:` CLIs isolated on locked graphs.  |
-| [`git-flow-next`](skills/git-flow-next/SKILL.md)           | Installs [git-flow-next](https://git-flow.sh/) via mise; runs Gitflow with rebase-to-one-commit on feature finish. |
+| [`git-flow-next`](skills/git-flow-next/SKILL.md)           | Installs [git-flow-next](https://git-flow.sh/) via mise; Gitflow in `.gitflow`; features land as one commit.       |
 | [`roast`](skills/roast/SKILL.md)                           | Direct critical review of an artifact; surfaces problems, stops at findings (no fix proposals).                    |
 | [`vcs-commit-msg`](skills/vcs-commit-msg/SKILL.md)         | Writes commit messages matching the project's existing style (git or other VCS); never AI-attributed.              |
 | [`vcs-identity-check`](skills/vcs-identity-check/SKILL.md) | Verifies VCS identity (name + email) before committing; recommends commit signing (GPG/SSH) if missing.            |

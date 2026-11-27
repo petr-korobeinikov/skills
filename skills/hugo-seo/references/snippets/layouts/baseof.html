@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+<meta charset="utf-8">
+<title>{{ .Title }} · {{ site.Title }}</title>
+{{- block "alternates" . }}{{ partial "seo/alternates.html" . }}{{ end }}
+{{ partial "seo/head.html" . }}
+</head>
+<body>
+{{ block "main" . }}{{ end }}
+</body>
+</html>

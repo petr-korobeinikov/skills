@@ -1,0 +1,18 @@
+{{- /* Verified with Hugo v0.170.0. Canonical + hreflang for the page's own URL.
+     Templates that paginate override the "alternates" block (see list.html). */ -}}
+{{- $is404 := eq .Kind "404" }}
+{{- if not $is404 }}
+<link rel="canonical" href="{{ .Permalink }}">
+{{- end }}
+{{- /* hreflang: indexable versions only (Hugo keeps sitemap-disabled pages in .AllTranslations);
+     emitted when 2+ versions exist; x-default -> default-language version */}}
+{{- $alts := slice }}
+{{- range .AllTranslations }}{{ if not .Sitemap.Disable }}{{ $alts = $alts | append . }}{{ end }}{{ end }}
+{{- if and (gt (len $alts) 1) (not $is404) (not .Sitemap.Disable) }}
+  {{- range $alts }}
+<link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+  {{- end }}
+  {{- range $alts }}{{ if .Language.IsDefault }}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+  {{- end }}{{ end }}
+{{- end }}

@@ -1,0 +1,12 @@
+{{- /* Only templates that paginate override "alternates": pager N > 1 gets a self canonical
+     and no hreflang (Hugo's translations of pager N point at page 1).
+     Use the same pagination call here and in "main": the first call is cached. */ -}}
+{{ define "alternates" }}
+{{- with .Paginator }}{{ if gt .PageNumber 1 }}
+<link rel="canonical" href="{{ .URL | absURL }}">
+{{- else }}{{ partial "seo/alternates.html" $ }}{{ end }}{{ end }}
+{{- end }}
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+<ul>{{ range .Paginator.Pages }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}</ul>
+{{ end }}

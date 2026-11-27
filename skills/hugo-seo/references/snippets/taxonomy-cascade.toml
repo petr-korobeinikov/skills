@@ -1,0 +1,9 @@
+# Exclude taxonomy and term list pages from the sitemap (they still render).
+# With layouts/_partials/seo/head.html this also makes them noindex,
+# because that partial keys noindex on .Sitemap.Disable.
+# To keep them indexable but out of the sitemap, key noindex on a separate front matter param instead.
+[[cascade]]
+  [cascade.sitemap]
+    disable = true
+  [cascade.target]
+    kind = '{taxonomy,term}'

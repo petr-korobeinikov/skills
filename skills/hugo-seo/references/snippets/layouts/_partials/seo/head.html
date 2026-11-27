@@ -1,0 +1,45 @@
+{{- /* Verified with Hugo v0.170.0. Call from <head>: {{ partial "seo/head.html" . }} */ -}}
+{{- $is404 := eq .Kind "404" }}
+
+{{- /* robots: 404 and pages excluded from the sitemap are noindex */}}
+{{- if or $is404 .Sitemap.Disable }}
+<meta name="robots" content="noindex">
+{{- end }}
+
+{{- /* description: front matter > summary (regular pages) > site param; plain, single-spaced, rune-safe cut.
+     Goldmark footnote references and the footnote list go first, or plainify glues the number to the word
+     ("WWDC 20141") and a short page's summary ends in the footnote text.
+     truncate adds " …" after the cut: 158 keeps the result within 160 code points. */}}
+{{- $desc := "" }}
+{{- with .Description }}{{ $desc = . }}{{ else }}{{ if .IsPage }}{{ $desc = .Summary }}{{ end }}{{ end }}
+{{- if not $desc }}{{ $desc = site.Params.description }}{{ end }}
+{{- $desc = $desc | replaceRE `(?s)<sup id="fnref[^"]*">.*?</sup>|<div class="footnotes".*?</div>` "" }}
+{{- $desc = $desc | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace }}
+{{- with $desc }}
+<meta name="description" content="{{ . | truncate 158 }}">
+{{- end }}
+
+{{- /* feed discovery (Hugo never injects this itself) */}}
+{{- with .OutputFormats.Get "rss" }}
+{{ printf `<link rel=%q type=%q href=%q title=%q>` .Rel .MediaType.Type .Permalink site.Title | safeHTML }}
+{{- end }}
+
+{{- /* article dates (og:type article, posts only), without &#43; escaping.
+     Open Graph uses property=; Yandex's date example uses name= — whether it reads property= is unverified. */}}
+{{- if and .IsPage (eq .Section "posts") }}
+  {{- with .PublishDate }}
+<meta property="article:published_time" {{ .Format "2006-01-02T15:04:05-07:00" | printf "content=%q" | safeHTMLAttr }}>
+  {{- end }}
+  {{- with .Lastmod }}
+<meta property="article:modified_time" {{ .Format "2006-01-02T15:04:05-07:00" | printf "content=%q" | safeHTMLAttr }}>
+  {{- end }}
+{{- end }}
+
+{{- /* JSON-LD: pass a dict; html/template JSON-encodes it and escapes <, >, &.
+     BlogPosting only on posts; other sections get their own type. */}}
+{{- if and .IsPage (eq .Section "posts") }}
+{{- $ld := dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" .Title "url" .Permalink "inLanguage" .Language.Locale }}
+{{- with .PublishDate }}{{ $ld = merge $ld (dict "datePublished" (.Format "2006-01-02T15:04:05-07:00")) }}{{ end }}
+{{- with .Lastmod }}{{ $ld = merge $ld (dict "dateModified" (.Format "2006-01-02T15:04:05-07:00")) }}{{ end }}
+<script type="application/ld+json">{{ $ld }}</script>
+{{- end }}

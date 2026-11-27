@@ -1,0 +1,11 @@
+disableKinds = ['sitemap']
+[outputFormats.sitemapall]
+  mediaType = 'application/xml'
+  baseName = 'sitemap'
+  isPlainText = true
+  notAlternative = true
+  root = true
+
+[outputs]
+  home = ['html', 'rss', 'sitemapall']
+

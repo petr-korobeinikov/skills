@@ -69,6 +69,7 @@ which clutters `git status`.
 | [`dependency-audit`](skills/dependency-audit/SKILL.md)     | Hard gate before adopting any dependency, any language: CVE/OSV + Socket + Snyk, then an isolated Docker sandbox.  |
 | [`ssh-audit`](skills/ssh-audit/SKILL.md)                   | Audits SSH crypto via jtesta/ssh-audit (isolated `pypi:` tool); reads fail/warn/rec, maps findings to sshd_config. |
 | [`dockerfile`](skills/dockerfile/SKILL.md)                 | Composes/optimizes Dockerfiles: deps-before-source cache, multi-stage toward `FROM scratch`, non-root, hadolint.   |
+| [`hugo-seo`](skills/hugo-seo/SKILL.md)                     | Audits a Hugo site for Google, Yandex, Bing: sourced rules, Hugo snippets verified by build, a no-deps audit.      |
 
 ## Layout
 

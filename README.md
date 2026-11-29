@@ -70,6 +70,7 @@ which clutters `git status`.
 | [`ssh-audit`](skills/ssh-audit/SKILL.md)                   | Audits SSH crypto via jtesta/ssh-audit (isolated `pypi:` tool); reads fail/warn/rec, maps findings to sshd_config. |
 | [`dockerfile`](skills/dockerfile/SKILL.md)                 | Composes/optimizes Dockerfiles: deps-before-source cache, multi-stage toward `FROM scratch`, non-root, hadolint.   |
 | [`hugo-seo`](skills/hugo-seo/SKILL.md)                     | Audits a Hugo site for Google, Yandex, Bing: sourced rules, Hugo snippets verified by build, a no-deps audit.      |
+| [`showcase-project`](skills/showcase-project/SKILL.md)     | Time-boxed showcase repos: brief as the plan, step checks, scope guard, findings in README, fresh-clone check.     |
 
 ## Layout
 

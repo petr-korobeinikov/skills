@@ -23,7 +23,7 @@ only for creating new ones.
 
 Before writing files, make sure you have:
 
-1. **`name`** — lowercase, hyphen-separated, unique among existing skills.
+1. **`name`** — lowercase, hyphen-separated, unique among all existing skills.
    Derive from the user's request if obvious;
    otherwise ask.
 2. **`description`** —
@@ -48,10 +48,21 @@ and follow the same convention.
 Common layouts:
 
 - `skills/<name>/SKILL.md` — most common multi-skill repo
+- `skills/<category>/<name>/SKILL.md` — multi-skill repo grouped by category
 - `.claude/skills/<name>/SKILL.md` — Claude-specific project layout
 - `<name>/SKILL.md` at repo root — flat layout
 
 If no existing skills are found, default to `skills/<name>/SKILL.md`.
+
+When existing skills sit one folder deeper than the skills root,
+the project groups them by category:
+
+- List the existing category folders
+  and propose the one that fits the new skill.
+- Create a new category only after the user agrees to it.
+- Check that `name` is unique across all categories,
+  not only inside the chosen one:
+  installers select skills by name.
 
 ## Steps
 

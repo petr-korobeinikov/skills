@@ -1,4 +1,4 @@
-# Skills installed via `npx skills add` — managed by the CLI, not committed.
+# Symlinks to skills/**, recreated by hooks/link-skills.sh — not committed.
 /skills/
 
 # Local-only Claude Code settings (per-machine permissions, etc.) — never share.

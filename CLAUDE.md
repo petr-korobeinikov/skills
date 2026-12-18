@@ -16,18 +16,29 @@ Treat the repo as a published content package.
 
 ```
 skills/
-  <skill-name>/
-    SKILL.md          # required
-    scripts/          # optional, only if the skill needs helpers
-    references/       # optional, only if the skill needs examples/templates
+  <category>/
+    <skill-name>/
+      SKILL.md        # required
+      scripts/        # optional, only if the skill needs helpers
+      references/     # optional, only if the skill needs examples/templates
 ```
 
-Each skill is a folder with at least `SKILL.md`.
-Frontmatter `name` must match the folder name.
+Each skill is a folder with at least `SKILL.md`,
+inside exactly one category folder.
+Frontmatter `name` must match the skill folder name.
+Categories:
+`authoring`, `ci`, `security`, `shell`, `tooling`, `vcs`, `web`, `workflow`, `writing`.
+Prefer an existing category;
+add a new one only when no existing category fits.
+
+`npx skills` discovers skills up to three levels below `skills/`
+and selects them by name only —
+categories are for order in this repo
+and do not appear in install commands or in consumers' `.claude/skills/`.
 
 ## SKILL.md frontmatter rules
 
-- `name` — lowercase, hyphen-separated, unique within `skills/`.
+- `name` — lowercase, hyphen-separated, unique across all categories in `skills/`.
 - `description` —
   what the skill does, in one or two sentences.
   Keep it concise;
@@ -65,16 +76,16 @@ So:
 
 All Markdown files in this repo (`SKILL.md`, `README.md`, `CLAUDE.md`)
 must be formatted using Semantic Line Breaks (sembr) —
-see `skills/sembr/SKILL.md` for the rules and https://sembr.org/ for the spec.
+see `skills/writing/sembr/SKILL.md` for the rules and https://sembr.org/ for the spec.
 This is a repo-level convention:
 it does NOT propagate when skills are installed elsewhere,
 so `skill-new` stays neutral about formatting in host projects.
 
 ## Adding or editing a skill
 
-Prefer invoking the `skill-new` skill (`skills/skill-new/`) —
+Prefer invoking the `skill-new` skill (`skills/authoring/skill-new/`) —
 it handles layout detection and template generation.
-Manual path: create `skills/<name>/SKILL.md`,
+Manual path: create `skills/<category>/<name>/SKILL.md`,
 fill frontmatter per the rules above,
 write the procedure in the body.
 Do not add a per-skill README;
@@ -82,7 +93,8 @@ Do not add a per-skill README;
 
 After adding or updating any skill,
 update the **Skills** section in `README.md` to reflect the change
-(name, one-line description, primary triggers).
+(name, one-line description, primary triggers)
+in the table of the skill's category.
 
 ## Distribution commands (for reference)
 
@@ -109,5 +121,36 @@ npx skills add petr-korobeinikov/skills --skill <name> --copy -a claude-code
 ```
 
 Add `-g` for global (`~/.claude/skills/`) instead of project (`.claude/skills/`).
-Consumers track versions via `.skill-lock.json` in their own project —
-this repo does not maintain a lockfile.
+
+Consumers commit `skills-lock.json` in their own project:
+it pins each skill to a source commit and a hash of its files.
+They restore from it with a hash check:
+
+```bash
+npx skills install --frozen-lockfile -a claude-code
+```
+
+## Skills in this repo's own sessions
+
+Sessions here run the working copy of the skills, not published ones:
+`.claude/hooks/link-skills.sh` links every `skills/**/SKILL.md` folder
+into `.claude/skills/<name>`.
+Claude Code reads `.claude/skills/` one level deep only,
+so each skill needs its own link.
+
+- `.claude/settings.json` runs the script on `SessionStart`
+  and after every `Write`, `Edit`, or `Bash` call,
+  so new, moved, renamed, and deleted skills
+  show up in the session within seconds.
+- The links are ignored by `.claude/.gitignore`;
+  a fresh clone gets them on the first session start.
+- The script fails on two skills with the same name
+  and on a real directory in `.claude/skills/`.
+- The script calls every external command by absolute path
+  (`/usr/bin/find`, `/bin/ln`, …),
+  valid on both macOS and Linux;
+  keep it that way when editing it.
+- This repo has no `skills-lock.json`:
+  it does not install its own skills from GitHub.
+- To check the published install path,
+  run `npx skills` against a pushed commit in a throwaway container.

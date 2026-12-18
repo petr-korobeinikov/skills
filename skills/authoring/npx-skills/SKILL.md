@@ -5,7 +5,7 @@ description: >-
   agent skills, plus the project-level `skills-lock.json` lockfile.
   On start, detects a `skills-lock.json` without installed skills
   under `.claude/skills/` and proposes restoring them with
-  `npx skills install --frozen-lockfile -a claude-code`,
+  `npx skills@1.11.0 install --frozen-lockfile -a claude-code`,
   which checks every skill against its recorded hash.
 when_to_use: >-
   Two modes.
@@ -32,6 +32,28 @@ installs agent skills from a Git source
 into the host project's `.claude/skills/` directory,
 and records them in a project-level `skills-lock.json`.
 Behavior below is checked against `skills` 1.11.0.
+
+## Pin the CLI
+
+Bare `npx skills` runs whatever version is `latest` on npm,
+so the CLI that checks the lockfile hashes
+would be the one unpinned part.
+Every command in this skill names the checked version:
+`npx skills@1.11.0 …`.
+
+- If the host project uses mise,
+  pin the CLI there instead,
+  following the mise skill:
+  `"npm:skills" = "1.11.0"` under `[tools]`,
+  then run `skills …` in place of `npx skills@1.11.0 …`.
+- If the host project already pins another version,
+  use that one
+  and tell the user the behavior below is checked against 1.11.0.
+- The pin covers the `skills` package only:
+  its dependencies (`tar`, `yaml`, `nostics`) are caret ranges
+  and resolve at install time.
+- Move the pin only after rechecking this skill's behavior
+  against the new version.
 
 ## Lock files
 
@@ -65,7 +87,7 @@ while skills listed in it are missing from `.claude/skills/`:
    and propose one restore command for the whole lockfile:
 
    ```sh
-   npx skills install --frozen-lockfile -a claude-code
+   npx skills@1.11.0 install --frozen-lockfile -a claude-code
    ```
 
 3. Wait for the user's confirmation before running anything.
@@ -76,7 +98,7 @@ while skills listed in it are missing from `.claude/skills/`:
 ## Restore from the lockfile
 
 ```sh
-npx skills install --frozen-lockfile -a claude-code
+npx skills@1.11.0 install --frozen-lockfile -a claude-code
 ```
 
 - Every skill is fetched at the `commit` recorded in the lockfile
@@ -101,7 +123,7 @@ the host project decides that.
 Run the restore once without `--frozen-lockfile`:
 
 ```sh
-npx skills install -a claude-code
+npx skills@1.11.0 install -a claude-code
 ```
 
 It refetches the skills,
@@ -113,7 +135,7 @@ Show the user the lockfile diff and let them commit it.
 ## Install — all skills from a source
 
 ```sh
-npx skills add <owner/repo> --skill '*' --copy -a claude-code -y
+npx skills@1.11.0 add <owner/repo> --skill '*' --copy -a claude-code -y
 ```
 
 - `--skill '*'` —
@@ -138,7 +160,7 @@ tell the user to commit the lockfile.
 ## Install — a single skill
 
 ```sh
-npx skills add <owner/repo> --skill <skill-name> --copy -a claude-code
+npx skills@1.11.0 add <owner/repo> --skill <skill-name> --copy -a claude-code
 ```
 
 Drop `-y` when adding a single skill —
@@ -148,8 +170,8 @@ and confirms the resolved source.
 ## Update
 
 ```sh
-npx skills check
-npx skills update -p -y
+npx skills@1.11.0 check
+npx skills@1.11.0 update -p -y
 ```
 
 - `check` is read-only;

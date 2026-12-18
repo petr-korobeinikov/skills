@@ -58,7 +58,7 @@ and do not appear in install commands or in consumers' `.claude/skills/`.
 ## Skills must stay portable
 
 Skills are installed into arbitrary projects via
-`npx skills add petr-korobeinikov/skills`.
+`npx skills@1.11.0 add petr-korobeinikov/skills`.
 So:
 
 - Never hardcode this repo's name (`petr-korobeinikov/skills`)
@@ -111,13 +111,18 @@ The standard install flags reflect that:
   and clutter `git status` in the consumer project.
 - `-y` —
   skips interactive prompts when installing the full set.
+- `skills@1.11.0` —
+  every `npx skills` command in this repo pins the CLI
+  to the version `npx-skills` is checked against.
+  Bump all of them together,
+  and only after rechecking that skill against the new version.
 
 ```bash
 # install all skills
-npx skills add petr-korobeinikov/skills --skill '*' --copy -a claude-code -y
+npx skills@1.11.0 add petr-korobeinikov/skills --skill '*' --copy -a claude-code -y
 
 # install one skill
-npx skills add petr-korobeinikov/skills --skill <name> --copy -a claude-code
+npx skills@1.11.0 add petr-korobeinikov/skills --skill <name> --copy -a claude-code
 ```
 
 Add `-g` for global (`~/.claude/skills/`) instead of project (`.claude/skills/`).
@@ -127,7 +132,7 @@ it pins each skill to a source commit and a hash of its files.
 They restore from it with a hash check:
 
 ```bash
-npx skills install --frozen-lockfile -a claude-code
+npx skills@1.11.0 install --frozen-lockfile -a claude-code
 ```
 
 ## Skills in this repo's own sessions

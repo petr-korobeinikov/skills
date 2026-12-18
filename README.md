@@ -8,24 +8,31 @@ Each `add` records the skill in the project's `skills-lock.json`
 together with the source commit and a hash of the installed files.
 Commit `skills-lock.json`.
 
+Commands pin the `skills` CLI to 1.11.0,
+the version they are checked against;
+bare `npx skills` runs whatever is `latest` on npm.
+In a project that uses mise,
+pin `"npm:skills" = "1.11.0"` under `[tools]` instead
+and run `skills` in place of `npx skills@1.11.0`.
+
 All skills:
 
 ```bash
-npx skills add petr-korobeinikov/skills --skill '*' --copy -a claude-code -y
+npx skills@1.11.0 add petr-korobeinikov/skills --skill '*' --copy -a claude-code -y
 ```
 
 One skill — replace `<skill-name>` with the one you want:
 
 ```bash
-npx skills add petr-korobeinikov/skills --skill <skill-name> --copy -a claude-code
+npx skills@1.11.0 add petr-korobeinikov/skills --skill <skill-name> --copy -a claude-code
 ```
 
 Several skills by name or name pattern
 (patterns match skill names, not category folders):
 
 ```bash
-npx skills add petr-korobeinikov/skills --skill sembr --skill mktemp-d --copy -a claude-code -y
-npx skills add petr-korobeinikov/skills --skill 'vcs-*' --copy -a claude-code -y
+npx skills@1.11.0 add petr-korobeinikov/skills --skill sembr --skill mktemp-d --copy -a claude-code -y
+npx skills@1.11.0 add petr-korobeinikov/skills --skill 'vcs-*' --copy -a claude-code -y
 ```
 
 Add `-g` for global (`~/.claude/skills/`)
@@ -38,7 +45,7 @@ or whenever installed skills are missing,
 restore exactly what the lockfile records:
 
 ```bash
-npx skills install --frozen-lockfile -a claude-code
+npx skills@1.11.0 install --frozen-lockfile -a claude-code
 ```
 
 - Every skill is fetched at the commit recorded in the lockfile
@@ -51,14 +58,14 @@ npx skills install --frozen-lockfile -a claude-code
 - A version 1 lockfile has no commits or comparable hashes,
   so a frozen restore fails on it.
   Upgrade it once with
-  `npx skills install -a claude-code`
+  `npx skills@1.11.0 install -a claude-code`
   and commit the rewritten `skills-lock.json`.
 
 ## Update
 
 ```bash
-npx skills check
-npx skills update -p -y
+npx skills@1.11.0 check
+npx skills@1.11.0 update -p -y
 ```
 
 `check` is read-only and exits with `1`

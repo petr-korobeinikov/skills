@@ -20,9 +20,9 @@ when_to_use: >-
   «learn X by building», «I'm rusty with X», «a small demo of X for the team»,
   «time-boxed spike», «next step of the showcase», «wrap up the showcase»,
   «does it come up from a fresh clone». Inside a showcase repository — one
-  named `showcase-*`, or one whose `brief/` holds a showcase brief — also on
-  scope questions: «это вне рамок?», «ограничь скоуп», «is this in scope»,
-  «scope creep».
+  named `showcase-*`, or one whose `.agents/brief/` holds a showcase brief —
+  also on scope questions: «это вне рамок?», «ограничь скоуп»,
+  «is this in scope», «scope creep».
 ---
 
 # showcase-project
@@ -116,10 +116,12 @@ however much it taught.
 
 ## The files
 
-Each fact lives in one place,
-and the other places point to it.
+Each fact lives in one place.
+The question and the done criterion are the exception:
+the README repeats them from the brief,
+because coworkers see only the README.
 
-- **`brief/<repository>.md` — the plan.**
+- **`.agents/brief/<repository>.md` — the plan.**
   The question,
   the time-box,
   the scope,
@@ -127,8 +129,11 @@ and the other places point to it.
   and the check that proves each step done.
   It is the only plan;
   no other spec is kept.
-  It is written at the start
-  and committed with the showcase.
+  It is the author's working note:
+  `.agents/brief/` is git-ignored,
+  so a clone doesn't have it
+  and nothing committed may link to it.
+  It is written at the start.
   From then on it changes only where a checkbox is ticked
   or the user widens the scope or the time-box;
   it is never rewritten to match the outcome —
@@ -136,7 +141,7 @@ and the other places point to it.
   the README says so.
 - **`README.md` — the result.**
   One line on what the showcase answers,
-  a pointer to the brief,
+  the done criterion,
   how to run and stop it,
   and the findings,
   added as they are found.
@@ -166,7 +171,7 @@ propose the question,
 the done criterion,
 the time-box,
 and the scope,
-and write them into `brief/<repository>.md` once the user agrees.
+and write them into `.agents/brief/<repository>.md` once the user agrees.
 
 ## Start
 
@@ -246,7 +251,7 @@ and write them into `brief/<repository>.md` once the user agrees.
    a document,
    a paste,
    a file —
-   save it as `brief/<repository>.md` as written,
+   save it as `.agents/brief/<repository>.md` as written,
    hold it against the template below,
    and raise what it lacks,
    such as a check for a step or the time-box,
@@ -270,6 +275,9 @@ and write them into `brief/<repository>.md` once the user agrees.
    create only the brief,
    `README.md` from the template below in the brief's language,
    and a `.gitignore`.
+   Whatever the scaffold came from,
+   its `.gitignore` covers `/.agents/brief/` before the first commit:
+   add the line if it is missing.
    The infrastructure file and the code come later,
    with the brief's first two steps and their checks.
    Do not add CI,
@@ -363,8 +371,7 @@ cost.
 
 > <One line: what this showcase answers.>
 
-The question, the steps, and the done criterion are in the
-[brief](brief/<repository>.md).
+Done when <the done criterion>.
 
 ## Run
 
@@ -414,7 +421,7 @@ Work the brief's steps in order:
    A step is done when its check passes;
    an exploration item is done when its finding is in the README,
    whatever the finding says.
-   Tick its checkbox in the commit that closes it.
+   Tick its checkbox once the commit that closes it is made.
    Never tick one while a check fails or was skipped —
    report the failure instead.
    One commit per logical step,
@@ -563,7 +570,7 @@ Work the brief's steps in order:
    the fresh clone proves the same thing,
    while those two delete the original's volumes
    and every untracked and ignored file,
-   uncommitted work included.
+   the brief and uncommitted work included.
    Run either only when the user asks for it by name.
    If any step fails or needs something `Run` doesn't say,
    fix the repository,

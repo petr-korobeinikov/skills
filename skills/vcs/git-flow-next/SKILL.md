@@ -51,12 +51,12 @@ only one can win on `$PATH`.
 
 1. **Only git-flow-next is allowed.**
    No `nvie/gitflow`, no `gitflow-avh`, no shell-script forks.
-2. **Install through mise's aqua backend**, per the `mise` skill —
+2. **Install through mise's aqua backend**, per the `mise-strict` skill —
    pinned in `mise.toml` as `aqua:gittower/git-flow-next`,
    2.0.0 or later,
    recorded in `mise.lock`.
    The explicit `aqua:` prefix is required here,
-   overriding the `mise` skill's preference for bare names:
+   overriding the `mise-strict` skill's preference for bare names:
    the bare name `git-flow` is ambiguous in mise's registry
    (legacy `nvie/gitflow` and `gitflow-avh` claim it too),
    so naming the aqua package directly is the only way to be sure
@@ -150,13 +150,13 @@ and the remote sync check;
 ## Procedure: install via mise
 
 This skill specifies *what* to install;
-the `mise` skill governs *how* —
+the `mise-strict` skill governs *how* —
 creating `mise.toml` with the required `[settings]` block,
 `mise trust` / `mise install` / `mise ls`,
 the lockfile,
 the commit.
 If the project isn't on mise yet,
-run the `mise` skill's setup procedure first;
+run the `mise-strict` skill's setup procedure first;
 do not duplicate its steps here.
 
 git-flow-next-specific steps:
@@ -179,7 +179,7 @@ git-flow-next-specific steps:
    "aqua:gittower/git-flow-next" = "2.1.0"
    ```
 
-3. After running the install per the `mise` skill,
+3. After running the install per the `mise-strict` skill,
    verify git-flow-next specifically:
 
    ```sh

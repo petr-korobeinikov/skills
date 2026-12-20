@@ -3,7 +3,7 @@ name: actionlint
 description: >-
   Validates GitHub Actions workflow files with actionlint before they are
   committed, so obviously broken workflows never land in the repository.
-  Installs actionlint through the mise skill when the project lacks it.
+  Installs actionlint through the mise-strict skill when the project lacks it.
 when_to_use: >-
   Use as a pre-commit precondition whenever staged changes include
   `.github/workflows/*.yml` or `*.yaml`, alongside vcs-identity-check and
@@ -73,7 +73,7 @@ and actionlint must resolve them from the same directory.
    Empty result → the gate doesn't match;
    stop.
 2. **Ensure actionlint is available:** `command -v actionlint`.
-   If it's missing, install it via the mise skill
+   If it's missing, install it via the mise-strict skill
    (see **Installing actionlint** below) —
    never `brew` / `go install` / curl-pipe.
    If actionlint can't be installed that way
@@ -130,7 +130,7 @@ and actionlint must resolve them from the same directory.
 ## Installing actionlint when it's missing
 
 Install with mise.
-If the mise skill is available, let it own the details
+If the mise-strict skill is available, let it own the details
 (version pinning, `mise.lock`, the backend policy) —
 that's the canonical path here.
 
@@ -189,7 +189,7 @@ Use the `actionlint-system` hook id:
 it runs the binary already on `PATH` (the mise-managed one)
 instead of fetching its own via the Go toolchain (`actionlint`)
 or Docker (`actionlint-docker`).
-Install the `pre-commit` runner itself through the mise skill
+Install the `pre-commit` runner itself through the mise-strict skill
 (it's a Python CLI → the `pypi` backend).
 
 ## Not in scope

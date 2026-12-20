@@ -110,10 +110,10 @@ review that diff and commit it.
 
 ### tooling — runtimes, tools, images
 
-| Skill                                              | What it does                                                                                                      |
-|----------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|
-| [`mise`](skills/tooling/mise/SKILL.md)             | Configures [mise](https://mise.jdx.dev/) as sole tool manager; full pins; `pypi:` CLIs isolated on locked graphs. |
-| [`dockerfile`](skills/tooling/dockerfile/SKILL.md) | Composes/optimizes Dockerfiles: deps-before-source cache, multi-stage toward `FROM scratch`, non-root, hadolint.  |
+| Skill                                                | What it does                                                                                                      |
+|------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------|
+| [`mise-strict`](skills/tooling/mise-strict/SKILL.md) | Configures [mise](https://mise.jdx.dev/) as sole tool manager; full pins; `pypi:` CLIs isolated on locked graphs. |
+| [`dockerfile`](skills/tooling/dockerfile/SKILL.md)   | Composes/optimizes Dockerfiles: deps-before-source cache, multi-stage toward `FROM scratch`, non-root, hadolint.  |
 
 ### vcs — commits and branching
 

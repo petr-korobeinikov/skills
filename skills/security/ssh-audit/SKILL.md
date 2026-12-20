@@ -4,7 +4,7 @@ description: >-
   Audit the crypto posture of an SSH server or client with jtesta/ssh-audit —
   key-exchange, host-key, cipher and MAC algorithms, plus non-crypto checks
   (the DHEat DoS, CVE-2002-20001, and Terrapin, CVE-2023-48795). Installs
-  cleanly through the mise skill (pypi, isolated venv, zero dependencies,
+  cleanly through the mise-strict skill (pypi, isolated venv, zero dependencies,
   nothing on the target — the scan is remote). Reads the fail/warn/rec output,
   then turns findings into concrete sshd_config directives via the tool's
   built-in hardening guides — without prescribing how you deploy them.
@@ -65,9 +65,9 @@ hits the same `sshd` and yields the same verdict.
 ## Install
 
 Check for it first — `command -v ssh-audit`.
-If it's missing, install it with the mise skill;
+If it's missing, install it with the mise-strict skill;
 `pypi:ssh-audit` is a mise tool spec (mise's pypi backend), not a shell command.
-With the mise binary but no mise skill, add and pin it yourself —
+With the mise binary but no mise-strict skill, add and pin it yourself —
 uv first, because without it the pypi backend demands pipx:
 
 ```sh

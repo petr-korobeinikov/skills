@@ -1,5 +1,5 @@
 ---
-name: mise
+name: mise-strict
 description: >-
   Configures mise as the sole runtime and CLI tool manager for a project.
   Every mise.toml carries [settings] disable_backends = ["ubi", "asdf"]
@@ -19,7 +19,7 @@ when_to_use: >-
   «add a CLI», «wrong python», «migrate from nvm/asdf/brew/volta».
 ---
 
-# mise
+# mise-strict
 
 mise is the only allowed runtime and tool manager for projects this skill
 applies to.

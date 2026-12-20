@@ -238,9 +238,9 @@ the fallback is the correct response when it is missing.
 When mise manages the host's tools,
 the registry shortname `fd` resolves to `aqua:sharkdp/fd` —
 install with `mise use -g fd@<version>`
-(pinned, per the project's `mise` skill).
+(pinned, per the project's `mise-strict` skill).
 Do **not** use the `ubi:` backend —
-the `mise` skill disables it.
+the `mise-strict` skill disables it.
 
 ## Scope
 

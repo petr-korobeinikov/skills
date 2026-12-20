@@ -43,7 +43,7 @@ Every command in this skill names the checked version:
 
 - If the host project uses mise,
   pin the CLI there instead,
-  following the mise skill:
+  following the mise-strict skill:
   `"npm:skills" = "1.11.0"` under `[tools]`,
   then run `skills …` in place of `npx skills@1.11.0 …`.
 - If the host project already pins another version,

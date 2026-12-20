@@ -382,7 +382,7 @@ Don't adopt on a guess.
 Install `osv-scanner`, the `snyk` and `socket` CLIs,
 and the native auditors
 (`pip-audit`, `govulncheck`, `cargo audit`, OWASP dependency-check)
-through the project's `mise` skill where possible;
+through the project's `mise-strict` skill where possible;
 otherwise follow [`references/services.md`](references/services.md).
 
 Don't block the audit because one CLI is missing:
